@@ -1,0 +1,40 @@
+{
+  "name": "fcl-framework",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@apollo/client": "^3.5",
+    "@babel/core": "^7.12",
+    "@babel/preset-env": "^7.12",
+    "@babel/preset-react": "^7.16",
+    "@dnd-kit/core": "^6.1",
+    "@popperjs/core": "^2.9",
+    "babel-loader": "^9.0",
+    "bootstrap": "^5.0",
+    "clean-webpack-plugin": "^4.0",
+    "css-loader": "^7.0",
+    "file-loader": "^6.2",
+    "graphql": "^16.2",
+    "mini-css-extract-plugin": "^2.0",
+    "prop-types": "^15.8",
+    "react": "^18.0",
+    "react-bootstrap": "^2.5",
+    "react-bootstrap-icons": "^1.11",
+    "react-dom": "^18.0.",
+    "react-helmet": "^6.1",
+    "react-router-dom": "^6.3",
+    "sass": "^1.32",
+    "sass-loader": "^14.0",
+    "slugify": "^1.6",
+    "style-loader": "^4.0",
+    "webpack": "^5.17",
+    "webpack-cli": "^5.0",
+    "webpack-manifest-plugin": "^5.0"
+  },
+  "scripts": {
+    "build": "webpack --mode production",
+    "build-dev": "webpack --mode development --watch"
+  }
+}

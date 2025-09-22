@@ -10,6 +10,7 @@ declare(strict_types=1);
  */
 
 use function DI\add;
+use function DI\autowire;
 use function DI\create;
 use function DI\env;
 use function DI\factory;
@@ -35,10 +36,15 @@ return [
         env('TRUSTED_HOST', 'localhost'),
     ]),
 
+    // Fallback controller configuration.
+    \ForestCityLabs\Framework\Middleware\FallbackControllerMiddleware::class => autowire()
+        ->constructor(\Application\Controller\EntryController::class, 'entry'),
+
     // GraphQL configuration.
     'graphql.transformers' => add([
         get(\ForestCityLabs\Framework\GraphQL\Transformer\DateTimeImmutableTransformer::class),
     ]),
+    'graphql.type_paths' => add([string('{app.project_root}/src/Paginator')]),
 
     // Cache configuration.
     'cache.paths' => add([string('{app.project_root}/var/cache/CompiledContainer.php')]),
@@ -73,7 +79,10 @@ return [
 
     // Twig configuration.
     'twig.cache_directory' => string('{app.project_root}/var/cache/twig'),
-    'twig.extensions' => add([]),
+    'twig.extensions.manifest.path' => string('{app.web_root}/build/manifest.json'),
+    'twig.extensions' => add([
+        get(\ForestCityLabs\Framework\Twig\ManifestExtension::class),
+    ]),
     'twig.template_directories' => add([
         string('{app.project_root}/templates'),
     ]),

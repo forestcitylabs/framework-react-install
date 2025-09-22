@@ -7,6 +7,7 @@ use ForestCityLabs\Framework\Kernel;
 use ForestCityLabs\Framework\Middleware\AllowedHostMiddleware;
 use ForestCityLabs\Framework\Middleware\CorsMiddleware;
 use ForestCityLabs\Framework\Middleware\DefaultCacheMiddleware;
+use ForestCityLabs\Framework\Middleware\FallbackControllerMiddleware;
 use ForestCityLabs\Framework\Middleware\GeneratedByMiddleware;
 use ForestCityLabs\Framework\Middleware\GraphiQLMiddleware;
 use ForestCityLabs\Framework\Middleware\GraphQLMiddleware;
@@ -83,6 +84,7 @@ class KernelFactory
         // Handle exceptions using whoops.
         if ($container->get('app.debug')) {
             $kernel->addMiddleware(WhoopsMiddleware::class);
+            $kernel->addMiddleware(GraphiQLMiddleware::class);
         }
 
         // Provide default cache headers.
@@ -101,6 +103,7 @@ class KernelFactory
         }
 
         // The main routing middlewares.
+        $kernel->addMiddleware(FallbackControllerMiddleware::class);
         $kernel->addMiddleware(TrailingSlashMiddleware::class);
         $kernel->addMiddleware(GraphQLMiddleware::class);
         $kernel->addMiddleware(RoutingMiddleware::class);
